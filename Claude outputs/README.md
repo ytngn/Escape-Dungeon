@@ -1,8 +1,6 @@
-# 『Back Room Dungeon』
+# 『Escape Dungeon』
 
 **見つかったら終わり。一度踏んだ床には、もう戻れない。**
-
-![Back Room Dungeon](img/Backrooms-Culture-A24.png)
 
 どこまでも同じような部屋が続く、出口の見えない空間。
 床をうろつく「何か」の視線をかわしながら鍵を拾い、出口を探して3つの階層を抜け出してください。
