@@ -1,0 +1,21 @@
+# Python キャッシュ
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 仮想環境
+.venv/
+venv/
+env/
+
+# 環境変数・秘密情報
+.env
+
+# OS が生成するファイル
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# エディタ
+.idea/
+*.swp
