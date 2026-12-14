@@ -1,10 +1,10 @@
 #表示と入力
 
 import data
-import enemy  # 敵が次に動くマスを求めるために使う
+import enemy
 
-#ルール表示関数（引数：なし　戻り値：なし）
 def show_rules():
+        """ルールと操作方法を表示する"""
         print("================ Back Room Dungeon ================")
         print("【目的】")
         print("  鍵(🗝)を拾ってゴール(⛩)にたどり着くと、次の階へ進めます。")
@@ -34,7 +34,7 @@ def show_rules():
         print("    壊すたびに、壁ストックが1つ増えます。")
         print("  ・壁ストックを1つ使うと、次のどちらかができます。")
         print("    - c を入力し、上下左右の置けるマスを選んで壁を立てる（1ターン使う）")
-        print("    - 崩れた床(x)を、もう一度通れるようにする")
+        print("    - 崩れた床(X)に進むとき、もう一度通れるようにする（自動で使います）")
         print("  ・壁ストックは、次の階へ進むとなくなります。")
         print()
 
@@ -50,7 +50,6 @@ def show_rules():
         print()
         print("【操作】")
         print("  w:上  a:左  s:下  d:右 r:ルール表示 c:壁・床の設置 q:やめる")
-        print("  確認の質問には y(はい) か n(いいえ) で答えます。")
         print()
         print("【記号】")
         print("  \033[1;96m𖠋\033[0m:あなた  \033[1;91mᗣ\033[0m:敵  \033[33m🗝\033[0m:鍵  \033[92m⛩\033[0m:ゴール  ■:壁  \033[90mX\033[0m:崩れた床  .:床")
@@ -60,14 +59,11 @@ def show_rules():
 
 
 
-#マップ表示関数（引数：なし　戻り値：なし）
 def show_map():
-    #敵の座標をまとめておく
+    """マップを記号で表示する"""
     enemies = [(e.x, e.y) for e in data.floor.enemies]
-    #敵が次のターンに止まるマス
     next_moves = enemy.next_positions()
 
-    #1マスずつ、何があるかで記号を決めて表示する
     for y in range(data.MAP_SIZE):
         for x in range(data.MAP_SIZE):
             cell = data.floor.cells[y][x]
@@ -96,16 +92,10 @@ def show_map():
                 mark = "\033[31m" + mark + "\033[0m"
             print(mark + " ", end="")
         print()
-    #print(f"debug|  {data.floor.cells}")
-
-    #for i in data.floor.cells:
-    #    for j in i:
-    #        print(f"{j} ", end="")
-    #    print()
 
 
-#ステータス表示関数（引数：なし　戻り値：なし）
 def show_status():
+    """階層・ターン数・鍵の有無・壁ストックの数を表示する"""
     key = "あり" if data.player.has_key else "なし"
     print(f"現在の階層: {data.floor.level}")
     print(f"現在のターン数: {data.turn}")
@@ -113,8 +103,8 @@ def show_status():
     print(f"壁ストックの数: {data.player.wall_stock}")
 
 
-#プレイヤーの方向入力を受け付ける関数（引数：なし　戻り値：str値(プレイヤーの入力）)
 def input_direction():
+    """w/a/s/d/c/r/q の入力を受け取る。それ以外は入力し直させる"""
     while(True):
         direction = str(input("方向を入力(w/a/s/d , cで壁設置, qで終了 , rでルール表示): "))
         if (direction == "a") or (direction == "s") or (direction == "d") or (direction == "w") or (direction == "q") or (direction == "r") or (direction == "c"):
@@ -122,11 +112,10 @@ def input_direction():
         else:
             print("無効な入力です。再度入力してください。")
 
-#壁を設置する方向の入力を受け付ける関数（引数：dict(置ける方向)　戻り値：str値(選んだキー)）
 def input_wall_direction(choices):
+    """choices（置ける方向の辞書）の中から、壁を置く方向のキーを選ばせる"""
     names = {"w": "上", "a": "左", "s": "下", "d": "右"}
 
-    #置ける方向だけを表示する
     print("壁を置ける方向: " + " ".join(f"{k}({names[k]})" for k in choices))
 
     while(True):
@@ -135,17 +124,3 @@ def input_wall_direction(choices):
             return direction
         else:
             print("その方向には置けません。再度入力してください。")
-
-
-#質問文に対する回答を受け付ける関数（引数：str値(質問文)　戻り値：bool値）
-# def ask_yes_no(message):
-#      while(True):
-#         answer = input(f"{message} (y/n): ")
-#         #answer = str(input("y or n): "))
-#         if (answer == "y"):
-#             return True
-#         elif(answer == "n"):
-#             return False
-#         else:
-#             print("無効な入力です。再度入力してください。")
-# いらないのでコメントアウト
