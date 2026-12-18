@@ -66,4 +66,5 @@ def pick_key():
         data.player.has_key = True
         print("\n鍵を手に入れました！")
         print(art.KEY_GET)
-        input("Enter で続ける")
+        if not data.auto_play:
+            input("Enter で続ける")

@@ -6,6 +6,7 @@ player = None           #プレイヤーのデータ（Player クラス）
 turn = 0                #経過ターン数
 is_game_over = False    #敗北条件を満たしたらTrue
 is_game_clear = False   #最下層(B3F)のゴールに着いたらTrue
+auto_play = False 
 
 #定数
 MAP_SIZE = 8            #マップの一辺のマス数。座標は 0〜7

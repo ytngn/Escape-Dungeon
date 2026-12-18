@@ -2,6 +2,8 @@
 
 import data
 import art
+import time
+from ai import RandomAI, BackRoomAI
 from generate import create_floor
 from display import show_rules, show_map, show_status, input_direction, input_wall_direction
 from player import player_move, placeable_directions, place_wall, wrap
@@ -49,10 +51,28 @@ def can_move():
 
     return False
 
+def select_player():
+    """誰がプレイするかを選ぶ。人なら None、AI ならその AI を返す"""
+    print("【プレイ方法】")
+    print("  1: 自分でプレイ")
+    print("  2: ランダムAI")
+    print("  3: 幅優先探索AI")
+    while True:
+        choice = input("番号を入力(1/2/3): ")
+        if choice == "1":
+            return None
+        if choice == "2":
+            return RandomAI()
+        if choice == "3":
+            return BackRoomAI()
+        print("無効な入力です。再度入力してください。")
+
 def main():
     print(art.TITLE)
     input("Enter で説明に進む")
     show_rules()
+    ai = select_player()            #説明を見た後に選ぶ
+    data.auto_play = ai is not None
     input("Enter でゲーム開始")
     init_game()
     print(art.FLOOR_ART[1])
@@ -69,7 +89,13 @@ def main():
         show_map()
         show_status()
 
-        direction = input_direction()
+        wall_key = None
+        if ai:
+            direction, wall_key = ai.choose_action()
+            print(f"AIの入力: {direction}{wall_key or ''} (目的{ai.mode}) ")
+            time.sleep(0.2)
+        else:
+            direction = input_direction()
         if direction == "q":
             print("ゲームを終了します")
             break
@@ -92,7 +118,7 @@ def main():
                 input("Enter で続ける")
                 continue
 
-            key = input_wall_direction(choices)
+            key = wall_key if ai else input_wall_direction(choices)
             place_wall(*choices[key])
             print("壁を設置しました。")
 
@@ -118,7 +144,10 @@ def main():
                 break
             next_floor()
             print(art.FLOOR_ART[data.floor.level])
-            input("Enter で続ける")
+            if data.auto_play:
+                time.sleep(1)       # 階の絵を少し見せる
+            else:
+                input("Enter で続ける")
             continue
 
         if move_enemies():
